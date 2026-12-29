@@ -1,0 +1,24 @@
+.api-access {max-width: 1080px; min-width: 0; overflow-wrap: anywhere}
+.api-access .panel {margin: 12px 0}
+.api-access .access-actions {display:flex; align-items:center; flex-wrap:wrap; gap:10px}
+.api-access .access-actions > * {min-width:0}
+.api-access .access-actions h3 {margin-right:auto}
+.api-access .access-fields, .api-access .access-options {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+  gap:10px 18px; margin:14px 0; min-width:0;
+}
+.api-access label {margin:6px 0; min-width:0; gap:6px}
+.api-access .check {min-height:32px}
+.api-access input, .api-access select {max-width:100%}
+.api-access .check input {flex-shrink:0; width:17px; height:17px}
+.api-access fieldset {min-inline-size:0; border:1px solid var(--line); margin:14px 0; padding:10px 14px}
+.api-access legend {padding:0 6px}
+.api-access .access-token {display:block; background:#1c1d1f; padding:14px; margin-bottom:12px; user-select:all}
+.api-access .access-summary {margin:12px 0; color:#d5dde5}
+.api-access p {margin:8px 0 16px}
+.api-access code {white-space:normal; overflow-wrap:anywhere}
+@media (max-width:560px) {
+  .api-access .panel {padding:12px}
+  .api-access .check {min-height:40px}
+  .api-access .access-options {gap:0}
+}

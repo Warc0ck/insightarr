@@ -1,0 +1,10 @@
+scrape_configs:
+  - job_name: insightarr
+    scheme: https
+    metrics_path: /metrics
+    scrape_interval: 30s
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/insightarr_metrics
+    static_configs:
+      - targets: ["insightarr.example.org:443"]

@@ -1,0 +1,100 @@
+.overview-layout,.layout-preview{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:18px}
+.overview-layout>*,.layout-preview>*{min-width:0;grid-column:span 4}
+:is(.overview-layout,.layout-preview)>.half{grid-column:span 6}
+:is(.overview-layout,.layout-preview)>.wide,.layout-preview>strong,.layout-preview>small{grid-column:1/-1}
+.overview-layout .panel{margin-top:0}
+.overview-layout>.half>.panel,.overview-summary{width:100%;height:100%}
+.overview-layout .notice{max-width:100%;overflow-wrap:anywhere}
+.service-cards .card>a{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--blue);
+  font-size:14px;text-decoration:none;min-height:32px;overflow-wrap:anywhere}
+.service-cards .card>a:hover{text-decoration:underline}
+.service-cards .card>a svg{width:14px;height:14px}
+.phone-alerts,.filter-toggle{display:none}
+.page-tools,.custom-actions,.time-lock,.time-lock .inline{flex-wrap:wrap}
+.page-tools{justify-content:flex-end;min-width:0}
+.title{flex-wrap:wrap;overflow-wrap:anywhere}
+.layout-preview{gap:6px;margin:12px 0;padding:10px;border:1px solid #494d53;border-radius:4px;background:#1c1d1f}
+.layout-preview>*{padding:9px;font-size:13px;border-radius:3px;background:#31363a;overflow-wrap:anywhere}
+.layout-preview strong{border-top:2px solid var(--blue)}
+.panel-option{display:flex;align-items:center;gap:6px;border-bottom:1px solid #383b3f}
+.panel-option label{flex:1;min-width:0;min-height:44px;border:0}
+.panel-option button,.saved-item button{padding:7px;min-width:40px;min-height:40px}
+.customize-box .custom-actions{gap:7px}
+.saved-box{width:min(590px,94vw);overflow-wrap:anywhere}
+.saved-box fieldset{min-width:0;margin:10px 0}
+.saved-box fieldset.saved-item{padding:12px;border:1px solid var(--line);border-radius:5px}
+.saved-box legend{padding:0 6px;max-width:100%}
+.saved-box .custom-actions{margin-top:10px}
+.saved-box label{flex-wrap:wrap;justify-content:space-between}
+.saved-box input:not([type=checkbox]),.saved-box select{width:min(280px,100%);height:40px;min-width:0}
+.saved-box label:has(input[type=checkbox]){justify-content:flex-start}
+.saved-box input[type=checkbox],.panel-option input{flex-shrink:0}
+.saved-box .primary{margin-top:10px}
+aside .favorite{text-align:left;overflow-wrap:anywhere;padding-left:34px}
+#nav-favorites p{margin:8px 14px 8px 32px;color:#bac2ca;font-size:14px}
+.time-lock{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 20px;background:#23333f;border-left:4px solid var(--blue);overflow-wrap:anywhere}
+.time-lock strong{color:#87d1fe}
+.time-lock button{min-height:42px}
+:where(main,aside) :focus-visible{scroll-margin:150px 0 32px;outline:2px solid var(--blue)}
+@media(max-width:1180px){
+  .overview-layout>.compact{grid-column:span 6}
+  .overview-layout>.half{grid-column:1/-1}
+}
+@media(pointer:coarse){
+  .panel-option button,.saved-item button,.custom-actions button,.page-tools button,.stat-tabs button,.service-actions button,
+  .time-lock button,.queue-table .link,.service-cards a,.service-name{min-width:44px;min-height:44px}
+}
+@media(max-width:700px){
+  .overview-layout>.compact{grid-column:1/-1}
+  .service-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .service-cards .card{padding:10px;min-height:0}
+  .service-cards .card h2{margin:4px 0;font-size:18px}
+  .service-cards .card strong{font-size:15px}
+  .service-cards .card .split{gap:5px;flex-wrap:wrap}
+  .service-cards .card .mark{width:25px;height:25px;font-size:13px}
+  .service-cards .card .service-name{gap:5px}
+  .phone-alerts{display:flex;width:100%;justify-content:center;align-items:center;color:#ffcf79;gap:9px;
+    min-height:46px;background:#392f25;border-color:#785734;margin-top:10px}
+  .page-tools{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
+  .time-lock{padding:10px 14px}
+  .time-lock .inline{gap:5px}
+  .time-lock button{padding:8px}
+  .filter-toggle{display:block;margin:10px 0;min-height:44px}
+  .queue-filters:not(.expanded){display:none}
+}
+
+/* Compact rows follow the space left by the sidebar, including at desktop zoom. */
+.decision-table {container-type:inline-size;min-width:0}
+.adaptive {white-space:normal;overflow-wrap:anywhere}
+.adaptive .row-toggle {display:none}
+.adaptive .task-action {flex-wrap:wrap}
+.adaptive .current-stage {max-width:100%}
+.adaptive .journey-toggle,.adaptive .row-toggle {min-height:44px}
+.adaptive .journey {max-width:100%;overflow-wrap:anywhere}
+.adaptive .row-toggle:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+.adaptive progress {max-width:100%}
+@container (max-width:1040px) {
+  .adaptive,.adaptive>tbody {display:block;min-width:0;width:100%}
+  .adaptive>thead,.adaptive>thead>tr {display:flex;flex-wrap:wrap}
+  .adaptive>thead th {display:block;padding:0 6px 4px 0}
+  .adaptive>thead th .column-sort {min-height:44px}
+  .adaptive.decisions>thead {display:none}
+  .adaptive>tbody>tr:not(.detail-row) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;
+    margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:5px;background:#282a2d
+  }
+  .adaptive>tbody>tr.expanded-item:not(.detail-row) {background:#273844;border-color:#426176}
+  .adaptive>tbody>tr:not(.detail-row)>td {display:block;padding:0;border:0;min-width:0}
+  .adaptive>tbody>tr:not(.detail-row)>td::before {
+    content:attr(data-column);display:block;color:#bac2ca;font-size:13px;margin-bottom:3px
+  }
+  .adaptive>tbody>tr>td:is([data-column="Status"],[data-column="Task"],[data-column="Decision"],
+    [data-column="Title"],[data-column="Import title"]) {grid-column:1/-1}
+  .adaptive>tbody>tr>td.secondary-field {order:1;border-top:1px solid var(--line);padding-top:8px}
+  .adaptive>tbody>tr:not(.expanded-item)>td.secondary-field {display:none}
+  .adaptive .row-toggle {display:block;color:#8ed7ff;margin-top:6px;max-width:100%}
+  .adaptive .current-stage {width:auto}
+  .adaptive .current-stage small {max-width:52ch}
+  .adaptive>tbody>.detail-row,.adaptive>tbody>.detail-row>td {display:block;max-width:100%}
+}

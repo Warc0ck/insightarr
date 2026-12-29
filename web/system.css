@@ -1,0 +1,56 @@
+.status-issue {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:12px; overflow-wrap:anywhere; padding:8px;
+}
+.status-issue + .status-issue {border-top:1px solid #685739}
+.status-issue button {color:#eef1f4}
+.system-readings {
+  display:grid; gap:12px; grid-template-columns:repeat(4,minmax(0,1fr));
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.system-readings > div {padding:14px; background:#282a2d; border:1px solid var(--line); border-radius:5px}
+.system-readings dt {font-size:14px; color:#bac2ca}
+.system-readings dd {margin:4px 0 0; font-size:18px; font-weight:550}
+.system-readings dd + dd {font-size:14px; font-weight:400; color:#c3c9cf}
+.system-events {container-type:inline-size}
+.event-toggle {
+  display:flex; align-items:center; gap:8px; text-align:left; color:#75caff;
+  border:none; background:none; padding:8px; min-height:42px;
+}
+.system-events td {white-space:normal; overflow-wrap:anywhere}
+.system-events td time {font-variant-numeric:tabular-nums}
+.system-events td:nth-child(5) {width:40%}
+.system-events .column-sort {white-space:nowrap}
+.system-events .level {font-size:14px}
+.event-reference,.event-paging {display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px}
+.event-reference code {overflow-wrap:anywhere}
+.event-paging {justify-content:flex-end}
+.event-detail {
+  width:100%; padding:14px; display:flex; gap:12px 24px; align-items:center;
+  white-space:normal; overflow-wrap:anywhere; flex-wrap:wrap;
+}
+@media(max-width:1100px){
+  .system-readings {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .system-readings {gap:8px}
+  .system-readings > div {padding:10px}
+  .system-readings dd {font-size:16px}
+  .status-issue {grid-template-columns:auto minmax(0,1fr); align-items:start; padding:6px 0}
+  .status-issue button {grid-column:2; justify-self:start}
+}
+@container(max-width:850px) {
+  .system-events thead {display:none}
+  .system-events tbody,.system-events table {display:block}
+  .system-events tr {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    border-top:1px solid var(--line); padding:10px 0;
+  }
+  .system-events td,.system-events td:last-child {width:auto; border:0; padding:2px 6px}
+  .system-events td:nth-child(2n) {text-align:right}
+  .system-events td:last-child {grid-column:1/-1}
+  .system-events .event-toggle {padding:4px 0}
+  .system-events .detail-row,.system-events .detail-row > td {padding:0}
+  .event-detail {display:grid; grid-template-columns:minmax(0,1fr); justify-items:start}
+}
+.alert-list .event-reference {margin:0 0 16px}

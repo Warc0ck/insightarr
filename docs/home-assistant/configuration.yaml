@@ -1,0 +1,4 @@
+homeassistant:
+  packages:
+    insightarr: !include insightarr.yaml
+    insightarr_notifications: !include notifications.yaml

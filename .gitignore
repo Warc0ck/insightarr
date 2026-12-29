@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+node_modules/
+dist/
+config/
+*.db*
+.env*
+*.key
+.DS_Store
+.venv/
+playwright-report/
+tests/artifacts/
+
+tests/view-*.png

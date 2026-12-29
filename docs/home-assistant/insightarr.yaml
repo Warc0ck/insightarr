@@ -1,0 +1,296 @@
+rest:
+  - resource: "https://insightarr.example.org/api/v1/status"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr Online"
+        unique_id: yaml_insightarr_online
+        availability: >-
+          {{ 'online' in value_json }}
+        value_template: >-
+          {{ value_json.get('online') }}
+      - name: "Insightarr Enabled"
+        unique_id: yaml_insightarr_enabled
+        availability: >-
+          {{ 'enabled' in value_json }}
+        value_template: >-
+          {{ value_json.get('enabled') }}
+      - name: "Insightarr Queue"
+        unique_id: yaml_insightarr_queue
+        availability: >-
+          {{ 'queue' in value_json }}
+        value_template: >-
+          {{ value_json.get('queue') }}
+      - name: "Insightarr Queue Partial"
+        unique_id: yaml_insightarr_queue_partial
+        availability: >-
+          {{ 'queuePartial' in value_json }}
+        value_template: >-
+          {{ value_json.get('queuePartial') }}
+      - name: "Insightarr Alerts"
+        unique_id: yaml_insightarr_alerts
+        availability: >-
+          {{ 'alerts' in value_json }}
+        value_template: >-
+          {{ value_json.get('alerts') }}
+      - name: "Insightarr Incidents"
+        unique_id: yaml_insightarr_incidents
+        availability: >-
+          {{ 'openIncidents' in value_json }}
+        value_template: >-
+          {{ value_json.get('openIncidents') }}
+      - name: "Insightarr Rss"
+        unique_id: yaml_insightarr_rss
+        availability: >-
+          {{ 'rss' in value_json }}
+        value_template: >-
+          {{ value_json.get('rss') }}
+      - name: "Insightarr Freshness"
+        unique_id: yaml_insightarr_freshness
+        availability: >-
+          {{ 'freshness' in value_json }}
+        value_template: >-
+          {{ value_json.get('freshness') }}
+      - name: "Insightarr Observed"
+        unique_id: yaml_insightarr_observed
+        availability: >-
+          {{ 'updatedAt' in value_json }}
+        value_template: >-
+          {{ as_datetime(value_json.get('updatedAt')).isoformat() if value_json.get('updatedAt') is number else none }}
+        device_class: timestamp
+  - resource: "https://insightarr.example.org/api/v1/alerts?limit=1"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr Unacknowledged"
+        unique_id: yaml_insightarr_unacknowledged
+        availability: >-
+          {{ 'unacknowledged' in value_json }}
+        value_template: >-
+          {{ value_json.get('unacknowledged') }}
+      - name: "Insightarr Alert Type"
+        unique_id: yaml_insightarr_alert_type
+        availability: >-
+          {{ 'items' in value_json }}
+        value_template: >-
+          {% set obj = value_json.get('items', []) | first | default({}) %} {{ obj.get('type') }}
+      - name: "Insightarr Acknowledged"
+        unique_id: yaml_insightarr_acknowledged
+        availability: >-
+          {{ 'items' in value_json }}
+        value_template: >-
+          {% set obj = value_json.get('items', []) | first | default({}) %} {{ obj.get('acknowledged') }}
+  - resource: "https://insightarr.example.org/api/v1/health"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr Healthy"
+        unique_id: yaml_insightarr_healthy
+        availability: >-
+          {{ 'healthy' in value_json }}
+        value_template: >-
+          {{ value_json.get('healthy') }}
+  - resource: "https://insightarr.example.org/api/v1/services?service=1"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr 1 Connection"
+        unique_id: yaml_insightarr_1_connection
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ 'state' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ obj.get('state') }}
+      - name: "Insightarr 1 Health"
+        unique_id: yaml_insightarr_1_health
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ 'health' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ obj.get('health') }}
+      - name: "Insightarr 1 Queue"
+        unique_id: yaml_insightarr_1_queue
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ 'queue' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 1) | list | first | default({})) %} {{ obj.get('queue') }}
+  - resource: "https://insightarr.example.org/api/v1/services?service=2"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr 2 Connection"
+        unique_id: yaml_insightarr_2_connection
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ 'state' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ obj.get('state') }}
+      - name: "Insightarr 2 Health"
+        unique_id: yaml_insightarr_2_health
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ 'health' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ obj.get('health') }}
+      - name: "Insightarr 2 Queue"
+        unique_id: yaml_insightarr_2_queue
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ 'queue' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 2) | list | first | default({})) %} {{ obj.get('queue') }}
+  - resource: "https://insightarr.example.org/api/v1/services?service=3"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr 3 Connection"
+        unique_id: yaml_insightarr_3_connection
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ 'state' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ obj.get('state') }}
+      - name: "Insightarr 3 Download"
+        unique_id: yaml_insightarr_3_download
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ 'downloadBps' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ obj.get('downloadBps') }}
+        unit_of_measurement: "B/s"
+      - name: "Insightarr 3 Upload"
+        unique_id: yaml_insightarr_3_upload
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ 'uploadBps' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 3) | list | first | default({})) %} {{ obj.get('uploadBps') }}
+        unit_of_measurement: "B/s"
+  - resource: "https://insightarr.example.org/api/v1/services?service=4"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr 4 Connection"
+        unique_id: yaml_insightarr_4_connection
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 4) | list | first | default({})) %} {{ 'state' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 4) | list | first | default({})) %} {{ obj.get('state') }}
+      - name: "Insightarr 4 Playing"
+        unique_id: yaml_insightarr_4_playing
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 4) | list | first | default({})) %} {{ 'playing' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('id', 'eq', 4) | list | first | default({})) %} {{ obj.get('playing') }}
+  - resource: "https://insightarr.example.org/api/v1/scheduling/status"
+    headers:
+      Authorization: !secret insightarr_authorization
+    scan_interval: 30
+    timeout: 10
+    verify_ssl: true
+    sensor:
+      - name: "Insightarr 1 Rss Mode"
+        unique_id: yaml_insightarr_1_rss_mode
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'mode' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ obj.get('mode') }}
+      - name: "Insightarr 1 Timer"
+        unique_id: yaml_insightarr_1_timer
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'timer' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ obj.get('timer') }}
+      - name: "Insightarr 1 Next"
+        unique_id: yaml_insightarr_1_next
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'nextPlanned' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ as_datetime(obj.get('nextPlanned')).isoformat() if obj.get('nextPlanned') is number else none }}
+        device_class: timestamp
+      - name: "Insightarr 1 Simulation"
+        unique_id: yaml_insightarr_1_simulation
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'nextSimulated' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ as_datetime(obj.get('nextSimulated')).isoformat() if obj.get('nextSimulated') is number else none }}
+        device_class: timestamp
+      - name: "Insightarr 1 Result"
+        unique_id: yaml_insightarr_1_result
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'lastResult' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ obj.get('lastResult') }}
+      - name: "Insightarr 1 Duration"
+        unique_id: yaml_insightarr_1_duration
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'lastDurationSeconds' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ obj.get('lastDurationSeconds') }}
+        unit_of_measurement: "s"
+      - name: "Insightarr 1 Fallback"
+        unique_id: yaml_insightarr_1_fallback
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ 'nativeFallbackDue' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 1) | list | first | default({})) %} {{ as_datetime(obj.get('nativeFallbackDue')).isoformat() if obj.get('nativeFallbackDue') is number else none }}
+        device_class: timestamp
+      - name: "Insightarr 2 Rss Mode"
+        unique_id: yaml_insightarr_2_rss_mode
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'mode' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ obj.get('mode') }}
+      - name: "Insightarr 2 Timer"
+        unique_id: yaml_insightarr_2_timer
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'timer' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ obj.get('timer') }}
+      - name: "Insightarr 2 Next"
+        unique_id: yaml_insightarr_2_next
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'nextPlanned' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ as_datetime(obj.get('nextPlanned')).isoformat() if obj.get('nextPlanned') is number else none }}
+        device_class: timestamp
+      - name: "Insightarr 2 Simulation"
+        unique_id: yaml_insightarr_2_simulation
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'nextSimulated' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ as_datetime(obj.get('nextSimulated')).isoformat() if obj.get('nextSimulated') is number else none }}
+        device_class: timestamp
+      - name: "Insightarr 2 Result"
+        unique_id: yaml_insightarr_2_result
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'lastResult' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ obj.get('lastResult') }}
+      - name: "Insightarr 2 Duration"
+        unique_id: yaml_insightarr_2_duration
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'lastDurationSeconds' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ obj.get('lastDurationSeconds') }}
+        unit_of_measurement: "s"
+      - name: "Insightarr 2 Fallback"
+        unique_id: yaml_insightarr_2_fallback
+        availability: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ 'nativeFallbackDue' in obj }}
+        value_template: >-
+          {% set obj = (value_json.get('items', []) | selectattr('service', 'eq', 2) | list | first | default({})) %} {{ as_datetime(obj.get('nativeFallbackDue')).isoformat() if obj.get('nativeFallbackDue') is number else none }}
+        device_class: timestamp

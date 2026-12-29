@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Insightarr wiki preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1f2933;background:white;font:16px/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#192733;color:#fff;padding:1rem max(1rem,calc((100% - 72rem)/2));display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+header a{color:white;font-weight:650;text-decoration:none}
+header small{color:#c6e4f6}
+a{color:#0969b1;text-underline-offset:.16em}
+a:focus-visible,summary:focus-visible{outline:3px solid #e37612;outline-offset:3px}
+.layout{max-width:74rem;margin:1.75rem auto;padding:0 1rem;display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:3rem}
+aside{grid-column:2;grid-row:1}
+main{grid-column:1;grid-row:1;min-width:0}
+details{border:1px solid #d0d7de;border-radius:.5rem;padding:.8rem 1rem;font-size:.925rem}
+summary{cursor:pointer;font-weight:650}
+h1,h2{line-height:1.24;border-bottom:1px solid #d8dee4;padding-bottom:.4em;scroll-margin-top:1rem}
+h1{font-size:clamp(1.7rem,4vw,2.1rem);margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8rem}
+li+li{margin-top:.4rem}
+ul,ol{padding-left:1.4rem}
+img{max-width:100%;height:auto;border-radius:.35rem}
+code,pre{font: .9em/1.5 ui-monospace,monospace;background:#eff3f6;border-radius:.3rem;white-space:pre-wrap;overflow-wrap:anywhere}
+code{padding:.12em .25em}
+pre{padding:.9rem}
+pre code{font-size:inherit;padding:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;border:1px solid #d0d7de;padding:.5rem;vertical-align:top}
+th,tr:nth-child(even){background:#f6f8fa}
+hr{border:0;border-top:1px solid #d0d7de;margin-top:2rem}
+@media(max-width:60rem){.layout{display:flex;flex-direction:column;gap:1.5rem;margin:1rem auto}aside{width:100%}}
+</style>
+<header><a href="Home.html">Insightarr</a><small>GitHub Wiki · Local preview</small></header>
+<div class="layout">
+<aside><details><summary>Browse guides</summary><nav>{navigation}</nav></details></aside>
+<main>{page}</main>
+</div>
+<script>document.querySelector('details').open=matchMedia('(min-width: 60.01rem)').matches</script>
+</html>

@@ -1,0 +1,21 @@
+services:
+  insightarr:
+    build: .
+    image: insightarr:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INSIGHTARR_PORT:-18374}:18374"
+    environment:
+      INSIGHTARR_DEMO: ${INSIGHTARR_DEMO:-false}
+      TZ: ${TZ:-Europe/Helsinki}
+      INSIGHTARR_SECURE_COOKIE: ${INSIGHTARR_SECURE_COOKIE:-false}
+    volumes:
+      - data:/config
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+volumes:
+  data: {}

@@ -1,0 +1,13 @@
+- Media:
+    - Insightarr:
+        widget:
+          type: customapi
+          url: https://insightarr.example.org/api/v1/status
+          refreshInterval: 30000
+          headers:
+            Authorization: "Bearer {{HOMEPAGE_FILE_INSIGHTARR}}"
+          mappings:
+            - {field: serviceDisplay, label: Services}
+            - {field: alerts, label: Alerts}
+            - {field: queueDisplay, label: Queue}
+            - {field: rss, label: RSS}

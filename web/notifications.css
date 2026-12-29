@@ -1,0 +1,83 @@
+/* Routing and alert controls share the same labels, times and touch targets. */
+.notify-help {text-align:left;width:min(560px,94vw)}
+.notify-help h3 {margin:20px 0 6px}
+.notify-help p {margin:6px 0 12px}
+.notify-help strong {display:inline;color:#eef1f4}
+.rule-summary,.notify-effects,.route-preview p,.route-fields p,.operator-detail p {
+  margin:8px 0 12px; font-size:14px; color:#c3ccd5;
+}
+.destination,.notify-help,.rule-summary,.route-preview,.route-fields,.operator-detail,.notify-windows {
+  overflow-wrap:anywhere; min-width:0;
+}
+.destination h3,.operator-detail h3 {margin:0 0 12px}
+.destination .routes {gap:6px 18px}
+.destination [role=status]:not(:empty) {margin-top:12px}
+.destination .check,.operator-detail .check,.route-preview .check {margin:0;cursor:pointer;min-height:44px}
+.destination .check input,.operator-detail .check input,.route-preview .check input {margin:0;width:17px;height:17px;flex-shrink:0}
+.route-fields,.route-preview,.notify-windows,.operator-notes,.operator-detail form {
+  margin:14px 0 0; padding:14px 0 0; border-top:1px solid var(--line);
+}
+.route-preview .journey-toggle {margin-bottom:4px}
+.route-preview p {max-width:70ch}
+.notify-fields,.instability dl {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));
+  gap:10px 16px; margin:10px 0; min-width:0;
+}
+.notify-fields label:not(.check), .destination .notify-fields label:not(.check), .operator-detail label:not(.check) {
+  display:flex; flex-direction:column; align-items:stretch; gap:5px; margin:0;
+  min-width:0; text-align:left; color:#bac2ca; font-size:14px;
+}
+.notify-fields label:not(.check) :is(input,select),.operator-detail :is(input:not([type=checkbox]),select,textarea) {
+  min-inline-size:0; max-inline-size:100%; inline-size:100%; min-height:44px; margin:0;
+  background:#1e2125; color:#eef1f4; font-size:16px; padding:7px;
+}
+.notify-fields input::-webkit-date-and-time-value {text-align:left;min-width:0}
+.notify-checks,.operator-detail fieldset {border:0; padding:0; margin:0; min-width:0}
+.notify-checks legend,.operator-detail legend {padding:0; color:#bac2ca; font-weight:550; font-size:14px}
+.notify-checks .check {display:inline-flex; margin-right:18px; max-width:100%; font-size:14px; font-weight:400}
+.rule-results {margin:8px 0; min-width:0}
+.rule-results section,.window-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:12px 0;
+  border-top:1px solid var(--line); font-size:14px;
+}
+.rule-results section>strong, .window-row>div {flex:1 1 200px; min-width:0}
+.rule-results section>div {flex-basis:100%;color:#bac2ca}
+.operator-status {display:block; color:#8ed7ff}
+.operator-detail {
+  font-size:15px; padding:16px; white-space:normal; text-align:left; border-left:3px solid var(--blue);
+}
+.operator-detail form {max-width:760px}
+.operator-detail .dest-actions {margin-top:10px}
+.operator-detail textarea {
+  border-radius:4px; border:1px solid #494d53; resize:vertical; font:inherit; font-weight:400; min-height:90px;
+}
+.operator-detail details>summary {cursor:pointer; color:#8ed7ff; padding:10px 0}
+.operator-detail .operator-notes p {white-space:pre-wrap; color:#eef1f4}
+.instability dl>div {padding:9px 12px; background:#1e2429; border-radius:4px}
+.instability dd {margin:0; font-variant-numeric:tabular-nums}
+.instability dt {color:#bac2ca; font-size:13px}
+.instability ol {margin:0; padding:0 0 0 18px; font-size:14px}
+.instability li {padding:6px 0}
+:is(.notify-help,.route-preview,.destination,.operator-detail,.notify-windows) :is(button,input,select,textarea,summary),
+.dest-actions button {scroll-margin-top:155px}
+:is(.notify-help,.route-preview,.destination,.operator-detail,.notify-windows) :is(button,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--blue); outline-offset:2px;
+}
+.notify-help button,.route-preview button,.destination button,.destination :is(input:not([type=checkbox]),select),
+.dest-actions button,.window-row button {min-height:44px}
+@media(min-width:1151px) {
+  .alert-list .scroll {container-type:inline-size}
+  .alert-list .operator-detail {position:sticky;left:0;max-width:100cqi}
+  .alert-list .incident-actions {max-width:295px}
+}
+@media(max-width:1150px) {
+  .alert-list .detail-row td {min-width:0}
+  .alert-list .incident-actions {justify-content:flex-start}
+  .alert-list td:nth-child(6) {grid-column:1/-1}
+}
+@media(max-width:760px) {
+  .destination :is(input,select) {max-inline-size:100%;font-size:16px}
+  .operator-detail {padding:12px}
+  .dest-actions button {padding:8px 10px}
+  .notify-checks .check {margin-right:12px}
+}

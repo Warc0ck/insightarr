@@ -1,0 +1,172 @@
+.investigate,.incident-actions,.task-action,.selected-run,.map-status,.map-link,
+.affected-services,.affected-services>div,.affected-services :is(a,button),.observation-links,.confidence {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.investigate,.incident-actions button {
+  min-height:40px;
+  padding:6px 9px;
+  font-size:14px;
+}
+.investigate,.map-link,.affected-services :is(a,button) {
+  color:#8ed7ff;
+  background:none;
+  text-decoration:none;
+}
+.investigate svg,.notice .investigate svg {color:inherit;width:15px;height:15px}
+.task-action {justify-content:space-between;gap:12px}
+.task-action .investigate {min-height:44px}
+.selected-run {justify-content:space-between;overflow-wrap:anywhere;flex-wrap:wrap;margin:5px 0}
+.incident-actions {flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.incident-actions .incident-action {margin-left:0}
+.incident-row .incident-actions {flex-direction:column;align-items:stretch}
+.incident-row > svg {align-self:flex-start;margin-top:3px}
+@media (max-width:560px) {
+  .alert-list td:nth-child(6) {grid-column:1/-1}
+  .incident-row {display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .incident-row .incident-actions {grid-column:2;flex-direction:row;margin:0;justify-content:flex-start}
+  .incident-actions button {min-height:44px}
+}
+
+.service-map,.investigation {min-width:0;overflow-wrap:anywhere;container-type:inline-size}
+.service-map .split,.map-uncertain>div,.affected-services,.affected-services>div,.observation-links {flex-wrap:wrap}
+.service-map h2,.service-map p,.investigation p {margin:8px 0 14px}
+.service-map :is(button,select),.investigation :is(button,a) {min-height:44px}
+.service-map :is(button,select):focus-visible,.investigation :is(button,a):focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+.analysis button,.service-map button,.investigation button,.investigate {scroll-margin-top:155px}
+.map-context,.incident-checks {
+  border-left:3px solid #e8b65b;
+  background:#302c25;
+  padding:12px 16px;
+  margin-bottom:18px;
+}
+.map-context p {margin:5px 0}
+.map-nodes {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));
+  gap:12px;
+}
+.map-node {text-align:left;display:flex;flex-direction:column;gap:5px;padding:14px}
+.map-node strong {font-size:17px}
+.map-node>span {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0}
+.map-node.affected,.map-path.affected {border-color:#e8b65b;background:#332f27}
+.map-path.possible {border-left:3px dashed #e8b65b}
+.map-node:hover,.map-link:hover,.affected-services :is(a,button):hover,.observation-links button:hover,.investigate:hover {
+  background:#354855;
+  border-color:var(--blue);
+}
+.map-impact {color:#ffd47d;font-size:14px}
+.map-status {font-size:14px;font-weight:550;color:#c3c9cf}
+.map-status[data-state=Healthy] {color:#62d9ac}
+.map-status[data-state=Degraded] {color:#ffca66}
+.map-status[data-state=Failed] {color:#ff9393}
+.map-controls {margin-top:24px}
+.map-controls h2 {margin-right:auto}
+.map-controls label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  color:#c3c9cf;
+  max-width:100%;
+  min-width:0;
+  font-size:14px;
+}
+.map-controls select {max-width:250px;color:#eef1f4}
+.map-paths,.incident-timeline {list-style:none;padding:0;margin:0 0 15px}
+.map-paths {display:grid;gap:7px}
+.map-path {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 110px auto;
+  align-items:center;
+  gap:16px;
+  padding:12px;
+  background:#282a2d;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+.map-pair {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.map-pair>svg {color:#b6c0ca}
+.map-link {font-weight:550;padding:4px;text-align:left;min-width:0;border:1px solid transparent;overflow-wrap:anywhere}
+.map-link .mark {width:27px;height:27px;font-size:14px}
+.map-evidence {display:grid;gap:3px;font-size:14px}
+.map-edit svg,.dependency-dialog button svg {width:15px;margin-right:3px}
+.dependency-dialog .modal {padding:22px}
+.dependency-dialog p {font-size:14px}
+.map-uncertain {margin:0 0 15px;padding:14px}
+.map-uncertain>div {display:flex;gap:10px;margin-top:12px}
+@container(max-width:890px) {
+  .map-path {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .map-pair,.map-evidence {grid-column:1/-1}
+  .map-controls h2 {flex-basis:100%}
+}
+@container(max-width:520px) {
+  .map-pair {gap:3px}
+  .map-link {flex-direction:column;align-items:flex-start}
+  .map-controls {align-items:flex-end}
+  .map-controls label {flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+  .map-controls select {width:100%;font-size:16px;padding:6px}
+}
+.incident-summary {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:18px;
+}
+.incident-summary h2 {margin:2px 0 4px}
+.incident-period,.observation-time {font-variant-numeric:tabular-nums;color:#c7cfd9;font-size:14px}
+.incident-summary h3 {margin-top:12px}
+.incident-checks {background:#212529;border-color:var(--blue);margin:0}
+.incident-checks h3 {margin-top:0}
+.incident-checks ul {margin:8px 0 0;padding-left:17px;color:#c3c9cf}
+.incident-checks li+li {margin-top:6px}
+.affected-services :is(button,a) {min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}
+.affected-services .mark {width:25px;height:25px;font-size:14px}
+.investigation h2+small {display:block}
+.investigation .stat-tabs {margin-bottom:10px}
+.incident-timeline li {
+  --marker:#8abdda;
+  position:relative;
+  display:grid;
+  grid-template-columns:145px minmax(0,1fr) auto;
+  align-items:start;
+  gap:14px;
+  margin-left:8px;
+  border-left:2px solid #47515a;
+  border-bottom:1px solid var(--line);
+  padding:14px 12px 14px 22px;
+}
+.incident-timeline li[data-confidence=Source] {background:#233342}
+.incident-timeline li[data-confidence=Verified] {--marker:#62d9ac}
+.incident-timeline li[data-confidence=Coincidence] {--marker:#f3c671}
+.incident-timeline li::before {
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:20px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--marker);
+}
+.observation-time small,.observation-body small {display:block;margin-top:4px}
+.observation-links {font-size:14px;gap:0 6px}
+.observation-links button {color:#8ed7ff;padding:0 4px;margin:-10px 0 -7px -4px;overflow-wrap:anywhere}
+.confidence {color:var(--marker);font-size:14px}
+@container(max-width:760px) {
+  .incident-summary {grid-template-columns:minmax(0,1fr)}
+  .incident-timeline li {grid-template-columns:minmax(0,1fr) auto;padding-right:2px;gap:10px}
+  .observation-body {grid-column:1/-1}
+  .confidence {grid-column:2;grid-row:1}
+}
+@container(max-width:470px) {
+  .incident-timeline li {grid-template-columns:minmax(0,1fr)}
+  .confidence {grid-column:1;grid-row:2}
+  .observation-links {gap:0 6px}
+  .investigation .service-metrics {grid-template-columns:minmax(0,1fr)}
+  .investigation .service-metrics>div {display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .investigation .service-metrics dd {font-size:16px;margin:0}
+}

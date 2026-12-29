@@ -1,0 +1,163 @@
+.hourly-chart { min-width:0; }
+.hourly-chart .heat-readout {
+  min-height:2.5rem;
+  padding:6px 0;
+  color:#b9e8ff;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.hourly-chart .scroll {
+  max-height: min(60vh, 30rem);
+  scroll-padding:40px 5px 5px 62px;
+  padding:0 4px 5px;
+  overscroll-behavior-inline:contain;
+}
+.hourly-chart .stat-heat {
+  min-width:1204px;
+  grid-template-columns:52px repeat(24,minmax(44px,1fr));
+  align-items:stretch;
+  gap:4px;
+}
+.hourly-chart .stat-heat > :nth-child(-n+25) {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#1c1d1f;
+  box-shadow:0 4px #1c1d1f;
+}
+.hourly-chart .stat-heat > :first-child {z-index:3}
+.hourly-chart .stat-heat > small {align-content:center}
+.hourly-chart .hour-cell {
+  min-height:44px;
+  padding:0;
+  border:none;
+  line-height:1.15;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  touch-action:manipulation;
+}
+.hourly-chart .hour-cell:hover {outline:1px solid #b1e6ff}
+
+.timeline :is(.chart-tools,.chart-detail,.chart-range) :is(button,input,select),
+.timeline summary {min-height:44px;max-width:100%}
+.timeline :is(.track,button,summary,input,select,.chart-detail) {scroll-margin-top:155px}
+.timeline .chart-tools,
+.timeline .chart-range > div,
+.timeline .chart-detail {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timeline .chart-tools button,
+.timeline .chart-detail button {padding:7px 10px;font-size:14px}
+.timeline .chart-range {margin-top:5px}
+.timeline .chart-range > div {align-items:end;gap:12px}
+.timeline .chart-range summary {cursor:pointer;color:#a6ddff;align-content:center}
+.timeline :is(.chart-range,.chart-detail) label {
+  margin:0;
+  min-width:0;
+  max-width:100%;
+  gap:4px;
+  font-size:14px;
+}
+.timeline .chart-range label {flex:1 1 200px}
+.timeline .chart-range input {width:100%;margin:0;padding:0;accent-color:var(--blue)}
+.timeline .time-row {
+  display:grid;
+  grid-template-columns:minmax(170px,26%) minmax(0,1fr);
+  gap:12px;
+  align-items:center;
+  padding:4px 0;
+}
+.timeline .chart-axis {font-variant-numeric:tabular-nums;padding-block:10px}
+.timeline .chart-axis > small {color:#8edaca}
+.timeline .chart-axis .split {gap:6px}
+.timeline .chart-axis .split small:last-child {text-align:right}
+.timeline .track {height:44px;cursor:pointer;touch-action:manipulation}
+.timeline .run-bar {top:5px;height:34px}
+.timeline .run-tip {bottom:39px;pointer-events:none}
+.timeline .now-marker {
+  position:absolute;
+  right:0;
+  top:0;
+  height:100%;
+  width:2px;
+  transform:translateX(-2px);
+  background:#8edaca;
+  pointer-events:none;
+}
+.timeline .now-marker::before {
+  content:"";
+  position:absolute;
+  border:5px solid transparent;
+  border-top-color:#8edaca;
+  left:-4px;
+}
+.timeline .timeline-band button.track {
+  min-width:0;
+  padding:0;
+  border:1px solid var(--line);
+}
+.timeline .timeline-band .track span {
+  position:absolute;
+  inset-block:6px;
+  border-radius:2px;
+}
+.timeline .timeline-band .track span[data-active=true] {outline:2px solid white;z-index:1}
+.timeline .plan .track span {background:repeating-linear-gradient(45deg,#efbd71 0 4px,#916d40 4px 8px)}
+.timeline .gap .track span {background:repeating-linear-gradient(-45deg,#d87871 0 3px,#81413b 3px 6px)}
+.timeline .overlap .track span {background:#9cd6ff}
+.timeline .forecast .track span {border:2px dashed #c8a7ea;background:#c8a7ea3d}
+.timeline .forecast-block {border-top:1px solid var(--line);margin-top:12px}
+.timeline .chart-detail {
+  grid-column:1/-1;
+  background:#1c2125;
+  border-inline-start:3px solid var(--blue);
+  padding:12px;
+  min-width:0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  justify-content:flex-start;
+}
+.timeline .chart-detail > div {flex-basis:100%;min-width:0}
+.timeline .chart-detail strong {display:block}
+.timeline .chart-detail select {width:100%}
+.timeline :is(.chart-detail,.run-bar,button,input,summary,select):focus-visible,
+.hourly-chart .hour-cell:focus-visible {outline:2px solid #fff;outline-offset:1px}
+.timeline .run-bar:focus-visible {z-index:2}
+@media (max-width:760px) {
+  .timeline .time-row {grid-template-columns:minmax(0,1fr);gap:5px}
+  .timeline .chart-axis .split {font-variant-numeric:tabular-nums}
+  .timeline .chart-tools {gap:6px}
+  .timeline .chart-tools button {flex-grow:1}
+  .timeline .chart-detail select {font-size:16px}
+}
+
+.hourly-statistics {min-width:0;overflow-wrap:anywhere}
+.hour-selection {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;margin:12px 0;background:#23333f;border-left:3px solid var(--blue);
+}
+.hour-selection strong {display:block}
+.hour-selection button {min-height:44px}
+.hourly-chart .hour-cell:disabled {background:transparent!important;opacity:.5;cursor:default}
+.hourly-chart .hour-cell[aria-pressed=true] {box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #164968}
+@media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .hourly-statistics .stat-controls {display:grid;grid-template-columns:minmax(0,1fr)}
+  .hourly-statistics .stat-controls select {width:100%;min-height:44px;font-size:16px}
+  .hourly-statistics .stat-summary {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+  .hourly-statistics .stat-summary strong {font-size:18px}
+  .hourly-chart .scroll {scroll-padding:40px 4px 4px;padding:4px;max-height:max(210px,45vh)}
+  .hourly-chart .stat-heat {
+    min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+  }
+  .hourly-chart .stat-heat > :nth-child(-n+25),.hourly-chart .stat-heat > span {display:none}
+  .hourly-chart .stat-heat > small:nth-child(n+26) {
+    grid-column:1/-1;position:sticky;top:0;z-index:1;box-shadow:0 3px #1c1d1f;background:#1c1d1f;
+    text-align:left;color:#d4e4ee;font-size:14px;font-weight:600;
+  }
+  .hourly-chart .hour-cell {min-width:0;min-height:52px;font-weight:600;font-size:15px}
+  .hourly-chart .hour-cell::before {content:attr(data-clock);display:block;font-weight:400;font-size:12px;margin-bottom:3px}
+  .hourly-statistics td:is([data-column="Task"],[data-column="Alert"],[data-column="Event"],[data-column="Client"]) {grid-column:1/-1}
+}
+@media (min-width:375px) and (max-width:760px), (min-width:761px) and (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .hourly-chart .stat-heat {grid-template-columns:repeat(6,minmax(0,1fr))}
+}

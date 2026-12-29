@@ -1,0 +1,28 @@
+.logs080 {container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
+.logs080 .log-tools,.logs080 .log-ref,.logs080 .log-file {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.logs080 .log-tools {align-items:end}
+.logs080 :is(button,select) {max-width:100%;min-height:42px}
+.logs080 button {display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:normal}
+.logs080 button[aria-pressed=true] {border-color:var(--blue);color:#89d4ff}
+.logs080 svg {width:17px;height:17px;flex:none}
+.logs080 .log-tools label {display:grid;gap:4px;max-width:100%}
+.logs080 .panel {display:grid;gap:12px}
+.logs080 summary {cursor:pointer;padding:12px 0;color:var(--blue)}
+.logs080 summary:focus-visible {outline:2px solid var(--blue)}
+.logs080 .log-file {justify-content:space-between}
+.logs080 .log-entry,.logs080 .log-file {padding:12px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.logs080 .log-entry {display:grid;gap:12px;grid-template-columns:130px 70px 100px minmax(110px,1fr) minmax(180px,2fr)}
+.logs080 .log-entry [data-level=Error] {color:#ff958e}
+.logs080 .log-entry [data-level=Warning] {color:#ffca76}
+.logs080 .log-entry [data-level=Debug],.logs080 code {color:#bec6ce}
+.logs080 .log-groups {margin:0;padding:12px;min-width:0;border:1px solid var(--line);border-radius:4px;display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+.logs080 .log-groups label {display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer}
+.logs080 .log-groups input {flex:none;width:18px;height:18px}
+.logs080 pre {white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow:auto;max-height:60vh;min-width:0;margin:0;padding:16px;background:#282a2d;border:1px solid var(--line);border-radius:4px}
+@container(max-width:750px){
+  .logs080 .log-entry,.logs080 .log-file {background:#282a2d;border:1px solid var(--line);padding:12px;border-radius:4px;margin-bottom:8px}
+  .logs080 .log-entry {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+  .logs080 .log-entry :is(code,strong) {text-align:right}
+  .logs080 .log-entry span:last-child {grid-column:1/-1}
+  .logs080 .log-file>div {min-width:0;max-width:100%}
+}

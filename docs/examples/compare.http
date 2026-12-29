@@ -1,0 +1,1 @@
+GET /api/reports/compare?start=1798156800&end=1798243200&beforeStart=1798070400&beforeEnd=1798156800&service=1&service=2&section=rss&excludeMaintenance=true&includeAnomalies=false

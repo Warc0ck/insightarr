@@ -1,0 +1,27 @@
+.oidc {max-width:800px;min-width:0;overflow-wrap:anywhere}
+.oidc .panel,.oidc.panel {margin:14px 0}
+.oidc-countdown {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:12px 0}
+.oidc-countdown [role="timer"] {font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.oidc h3,.oidc p {margin:0 0 12px}
+.oidc summary {cursor:pointer;color:var(--blue)}
+.oidc fieldset {border:none;min-inline-size:0;padding:0;margin:0}
+.oidc fieldset.oidc-group {border:1px solid var(--line);margin:14px 0;padding:12px}
+.oidc label {margin:12px 0;display:grid;min-width:0;gap:6px}
+.oidc input,.oidc select {width:100%;min-width:0;max-width:100%}
+.oidc label.check {display:flex;align-items:center;gap:9px;min-height:38px}
+.oidc .check input {flex-shrink:0;width:17px;height:17px}
+.oidc .oidc-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 12px}
+.oidc .oidc-choices label {margin:0}
+.oidc li {margin:7px 0}
+.oidc-actions,.oidc-copy {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.oidc-copy {padding:12px;background:#1c1d1f;justify-content:space-between}
+.oidc-copy div {min-width:0}
+.oidc-copy code {display:block;white-space:normal;overflow-wrap:anywhere;user-select:all;color:var(--blue)}
+.oidc button {white-space:normal;max-width:100%}
+.oidc-login {display:grid;text-align:center;gap:12px;margin:16px 0}
+.oidc-login button {width:100%;white-space:normal}
+@media (max-width:560px) {
+  .oidc .panel,.oidc.panel {padding:12px}
+  .oidc ol {padding-left:20px}
+  .oidc button {min-height:42px}
+}

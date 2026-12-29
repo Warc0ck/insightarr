@@ -1,0 +1,6 @@
+services:
+  insightarr:
+    environment:
+      INSIGHTARR_JELLYFIN_LOG_5: /evidence/preview.jsonl
+    volumes:
+      - "${JELLYFIN_EVIDENCE_FILE:?Set the host evidence file}:/evidence/preview.jsonl:ro"

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 46 46">
+  <title>Insightarr</title>
+  <g fill="none" stroke="#55b6e4">
+    <circle fill="#2b2d31" cx="23" cy="23" r="17" stroke-width="4"/>
+    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" transform="translate(8 8) scale(1.25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
