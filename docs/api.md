@@ -2,7 +2,7 @@
 
 Use **Settings → API Access** on a normal installation. The external API reads stored measurements. Requests cannot change schedules, acknowledge alerts, refresh services or deliver reports. Insightarr records approximate key use separately, at most once a minute when the database is available.
 
-In 0.8.1 a credential has no personal dismissals. A user's **Dismiss** leaves the API count unchanged. A grant missing a media manager also hides mixed library, download client, Prowlarr and Byparr activity. Connectivity can remain visible while history or counters are unavailable.
+API credentials have no personal dismissals. A user's **Dismiss** leaves the API count unchanged. A grant missing a media manager also hides mixed library, download client, Prowlarr and Byparr activity. Connectivity can remain visible while history or counters are unavailable.
 
 ## Connect a client
 
@@ -19,7 +19,11 @@ If the form reports a concurrent change, choose **Review changes**. Check servic
 
   Permission · status
 
-  Response · [Minimal summary](homepage.md), scoped to this key
+  Response · [Status fields, types and examples](homepage.md#status-fields), scoped to this key
+
+  - Services and freshness: `serviceDisplay`, `services`, `online`, `enabled`, `freshness`, `updated`, `updatedAt`, `generatedAt`.
+  - Incidents: `alerts` and `openIncidents` count all open incidents. Since **1.0.1**, `needsAttention` counts those without a shared acknowledgement. Every existing `status` key receives this integer for its selected services. The same selection and snapshot on `/api/v1/alerts` give the same count, regardless of pagination, personal dismissals or notification pauses. Item details still require `alerts` permission. Older servers omit the field.
+  - Queue and scheduling: `queueDisplay`, `queue`, `visibleQueue`, `queuePartial` and the combined `rss` indicator.
 
 - `/api/v1/health`
 

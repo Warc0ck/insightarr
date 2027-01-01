@@ -189,7 +189,7 @@ function Login({ done }: { done: (me?:Identity) => Promise<void> }) {
         {setup !== null && <button className="primary" disabled={busy}>
           {busy ? "Please wait…" : setup ? "Create account" : "Sign in"}
         </button>}
-        <small className="auth-version">Insightarr 1.0.0</small>
+        <small className="auth-version">Insightarr 1.0.1</small>
       </form>
     </div>
   );
@@ -625,10 +625,39 @@ function useSummaries({d,go}:{d:Row;go:(page:string,metric?:StatView)=>void}) {
   };
 }
 
-function Overview({d, go, add, change, review, reload}: {d: Row; reload:()=>Promise<void>; go: Go; add: () => void; change: Visibility;review:(period:Period)=>void}) {
+function DismissedAlerts({items,open}:{items:Row[];open:(item:Row)=>void}){
+  const {locked,lock}=React.useContext(ViewState);
+  if(!items.length)return null;
+  const single=items.length===1;
+  function link(item:Row){
+    const outside=locked && item.opened>=locked.end;
+    return <button type="button" className={single?undefined:"link"} onClick={()=>{
+      if(outside)lock();
+      open(item);
+    }}>
+      {outside?"Return to Live and view alert":single?"View alert":null}
+      {!single&&<>{outside&&" · "}{item.name} · {incidentName(item)}</>}
+    </button>;
+  }
+  return <div className="dismissed-alerts">
+    <strong>{single?"1 dismissed alert still needs acknowledgement":
+      items.length+" dismissed alerts still need acknowledgement"}</strong>
+    <p>Dismiss hides alerts for you. Shared dashboards still count them.</p>
+    {single?link(items[0]):
+      <details>
+        <summary>View alerts</summary>
+        <ul>{items.map(item=><li key={occurrenceKey(item)}>{link(item)}</li>)}</ul>
+      </details>}
+  </div>;
+}
+
+function Overview({d, go, add, change, review, reload, openAlert}: {openAlert:(item:Row)=>void; d: Row; reload:()=>Promise<void>; go: Go; add: () => void; change: Visibility;review:(period:Period)=>void}) {
   const [expanded,expand]=useState<string>();
   const {admin,can,demo}=useAccess();
-  const issues = can("alerts")?d.incidents.filter(needsAttention):[];
+  const incidents:Row[] = can("alerts")?d.incidents:[];
+  const issues = incidents.filter(needsAttention);
+  // A group can mix shared acknowledgements and personal dismissals.
+  const hidden = incidents.filter(r=>r.closed==null && r.acknowledged==null && !needsAttention(r));
   const summaries=useSummaries({d,go});
   const panels:string[]=d.overview.filter((name:string)=>panelAllowed(name,can,admin));
   if(!d.services.length&&(!admin||demo))return <section className="panel welcome">
@@ -667,6 +696,7 @@ function Overview({d, go, add, change, review, reload}: {d: Row; reload:()=>Prom
            id==="speeds"?<Transfer d={d}/>:
            id==="attention"?<section className="panel">
           <h3>Needs Attention</h3>
+          <DismissedAlerts items={hidden} open={openAlert}/>
           {issues.slice(0, 3).map((e: Row) => (
             <React.Fragment key={occurrenceKey(e)}>
             <div className="notice incident-row">
@@ -702,7 +732,7 @@ function Overview({d, go, add, change, review, reload}: {d: Row; reload:()=>Prom
               {countLabel(d.pairCount,"RSS overlap")} · last 7 days
             </button>
           )}
-          {!issues.length && !d.estimates.length && !d.pairCount && (
+          {!issues.length && !hidden.length && !d.estimates.length && !d.pairCount && (
             <p>No alerts need attention.</p>
           )}
           {admin&&!!d.pending && (
@@ -2587,7 +2617,7 @@ function Dashboard({logout,codes,initial,onChange}:{
           {!error&&d?.collectorDelayed&&<div className="warn">Collector delayed</div>}
           {d?.tz}
           <br />
-          Insightarr 1.0.0
+          Insightarr 1.0.1
         </footer>
       </aside>
       <Investigations.Provider value={navigate}>
@@ -2680,7 +2710,8 @@ function Dashboard({logout,codes,initial,onChange}:{
           {d && (
             <>
               {page === "Overview" && (
-                <Overview d={d} go={go} reload={reload} change={changeIncident} add={() => A({})}
+                <Overview d={d} openAlert={item=>openView({page:"Alerts",incident:item.id,occurrence:item.occurrence})}
+                  go={go} reload={reload} change={changeIncident} add={() => A({})}
                   review={range=>{setPeriod(range);go("Review")}}/>
               )}
               {isDemo&&["API Access","Services","Notifications"].includes(page)&&

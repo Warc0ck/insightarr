@@ -1,5 +1,5 @@
 {
- "name": "insightarr-ui", "private": true, "version":"1.0.0",
+ "name": "insightarr-ui", "private": true, "version":"1.0.1",
  "scripts":{"build":"tsc --noEmit && esbuild main.tsx --bundle --minify --outfile=dist/application.js && cp index.html favicon.png insightarr.svg apple-touch-icon.png dist/"},
  "dependencies":{"react":"19.3.1","react-dom":"19.3.1","lucide-react":"1.96.0"},
  "devDependencies":{"esbuild":"0.28.2","typescript":"7.1.2","@types/react":"19.3.4","@types/react-dom":"19.3.0"}

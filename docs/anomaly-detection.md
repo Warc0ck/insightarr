@@ -33,7 +33,7 @@ Use **Help** from the incident comparison, or select **Anomaly detection** in th
 
   The measurement did not reach the worsening threshold. An open incident remains open until the third consecutive normal reading.
 
-One slow import, however large, cannot open a warning by itself. A fourth consecutive slow run updates the same incident. If two normal runs follow and then a measurement is missing, recovery needs three fresh normal runs. A new series of three deviations after recovery creates a new occurrence. **Dismiss** hides an occurrence on Overview and in the alert badge. Its history and delivery settings remain intact.
+One slow import, however large, cannot open a warning by itself. A fourth consecutive slow run updates the same incident. If two normal runs follow and then a measurement is missing, recovery needs three fresh normal runs. A new series of three deviations after recovery creates a new occurrence. **Dismiss** removes an occurrence from your personal attention list and badge. Shared counts still include it until acknowledgement or recovery. Its history and delivery settings remain intact.
 
 ## How Insightarr selects earlier observations
 

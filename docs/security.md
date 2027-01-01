@@ -48,7 +48,7 @@ Expand **Monitoring**, **Activity**, **Settings** or **System** to choose a page
 
 Only a visible page with names enabled requests them. For all history and import views, each *arr service can supply names for its latest 100 events. Older events may still be visible without names. A reload fetches fresh names. A dash means a name was missing, unsafe to display or could not be matched reliably. The browser refreshes names every 30 seconds. Responses use `Cache-Control: no-store`. The account preference and tab choices contain no media names. Names stay out of URLs, history, SQLite, backups and notifications.
 
-Select an alert's service name to open its configured web address in a new tab. Your browser must be able to reach it. **Dismiss** hides an open occurrence from Overview and the Alerts count, retaining it in **Alerts** across restarts. **Restore** brings it back. Recovery ends the occurrence and a new occurrence appears again. Dismissal leaves the service status and notification rules unchanged.
+Select an alert's service name to open its configured web address in a new tab. Your browser must be able to reach it. **Dismiss** hides an open occurrence from your personal attention list and badge, retaining it in **Alerts** across restarts. Overview still shows a separate notice for missing shared acknowledgements. **Restore** brings it back. Recovery ends the occurrence and a new occurrence appears again. Dismissal leaves the service status and notification rules unchanged.
 
 ## Sources and limits
 

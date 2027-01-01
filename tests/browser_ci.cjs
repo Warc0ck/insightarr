@@ -21,7 +21,7 @@ const fixture = {
   "/api/views": {revision:0,views:[]},
   "/api/setup": {setup:false},
   "/api/view": {me,privacySession:"fixture",preferences:{filters:{}},services:servers,incidents:[],overview:[],queue:[],tasks:[],runs:[],now:stamp,tz:"UTC"},
-  "/api/system/status": {version:"1.0.0",uptime:40,dbBytes:1024,freeBytes:2048,
+  "/api/system/status": {version:"1.0.1",uptime:40,dbBytes:1024,freeBytes:2048,
     integrityAt:null,maintenanceAt:null,backupAt:null,collectorAge:1,schedulerAge:1,
     mode:"Managed",pending:0,failed:0,warnings:[]},
   "/api/rss/health": {rows:[row],signals:[row],executions:[row],limited:false},

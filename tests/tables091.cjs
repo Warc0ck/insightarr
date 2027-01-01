@@ -118,4 +118,4 @@ async function run({p,api,fresh,zoom}){
   await scope(decisions,"decisions");
   assert.equal(await (await p.request.get(fixture+"/monitoring/writes")).json(),0);
 }
-lab(engine,"seed","1.0.0",run).catch(failure);
+lab(engine,"seed","1.0.1",run).catch(failure);

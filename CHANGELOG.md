@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 · Alert Visibility and Acknowledgement
+
+- Find dismissed alerts that still need a shared acknowledgement in **Overview → Needs Attention**. Open the exact incident without changing your saved filters.
+- Count shared acknowledgements and personal dismissals independently in **Service health**.
+- Read `needsAttention` from `GET /api/v1/status` with an existing status key. Both [Homepage examples](docs/homepage.md) list the available mappings. The existing alert totals and RSS indicator retain their meanings.
+
 ## 1.0.0 · Stable release
 
 - Build the server and dashboard from the source checkout. Follow [installation](docs/installation.md), [upgrade and rollback](docs/maintenance.md) and [validation](CONTRIBUTING.md).

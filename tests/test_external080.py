@@ -52,6 +52,31 @@ class External(unittest.TestCase):
             self.assertEqual(response.headers.get("cache-control"), "no-store")
         return response
 
+    def test_homepage_attention_tracks_shared_state_with_status_only(self):
+        homepage = self.issue(external.PROFILES["Homepage"])
+        self.request("/api/v1/alerts", homepage, 403)
+        self.request("/api/v1/scheduling/status", homepage, 403)
+        with store.db() as c:
+            c.executemany("INSERT INTO alert_actions(incident,acknowledged,snoozed_until) VALUES(?,?,?)",
+                          [(1, None, self.now+60), (2, self.now, None), (3, self.now, None)])
+        # Incident 1 is also dismissed for the first account. Snooze only pauses delivery.
+        for services, opened, pending in [(None, 3, 1), ([1], 1, 1), ([2], 1, 0), ([1, 2], 2, 1)]:
+            key = homepage if services is None else self.issue(["status"], services=services)
+            data = self.request("/api/v1/status", key).json()
+            self.assertEqual((data["alerts"], data["openIncidents"], data["needsAttention"]),
+                             (opened, opened, pending))
+            self.assertTrue({"items","acknowledged","dismissed","snoozed","type"}.isdisjoint(data))
+            alerts = self.issue(["alerts"], services=services)
+            page = self.request("/api/v1/alerts?offset=5", alerts).json()
+            self.assertEqual(data["needsAttention"], page["needsAttention"])
+        with store.db() as c:
+            c.execute("UPDATE alert_actions SET acknowledged=? WHERE incident=1", (self.now,))
+        self.assertEqual(self.request("/api/v1/status", homepage).json()["needsAttention"], 0)
+        with store.db() as c:
+            c.execute("UPDATE incidents SET closed=? WHERE id=1", (self.now,))
+            c.execute("INSERT INTO incidents VALUES(4,1,'PRIVATE',?,NULL)", (self.now+1,))
+        self.assertEqual(self.request("/api/v1/status", homepage).json()["needsAttention"], 1)
+
     def test_scoped_profile_and_revocation(self):
         key = self.issue(["status"],services=[1])
         self.request("/api/v1/status",expected=401)
@@ -121,7 +146,8 @@ class External(unittest.TestCase):
             c.execute("DELETE FROM services WHERE id=1")
             c.execute("INSERT INTO services(kind,name,enabled) VALUES('Sonarr','PRIVATE_NEXT',1)")
         self.assertEqual(self.request("/api/v1/services",restricted).json()["items"],[])
-        self.assertEqual(self.request("/api/v1/status",restricted).json()["enabled"],0)
+        empty = self.request("/api/v1/status",restricted).json()
+        self.assertEqual((empty["enabled"],empty["needsAttention"]), (0,0))
         self.request("/api/v1/statistics",restricted,404)
         self.assertEqual(self.request("/api/v1/services",unbounded).json()["total"],3)
 

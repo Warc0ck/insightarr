@@ -31,7 +31,9 @@ In **0.7.0**, **Statistics → Reports** follows **Lock time range**. **Return t
 
 - **Needs Attention** and **Recent Incidents**
 
-  Active issues and service warnings on one panel, counts of incidents opened and closed during the last 24 hours on the other.
+  **Needs Attention** lists issues that need your attention. A separate notice counts alerts you dismissed that still need a shared acknowledgement. Choose **View alert** to open that occurrence in **Alerts**. For several, expand **View alerts** and choose the service and issue. The link leaves your saved filters intact. If an alert opened after the locked period, **Return to Live and view alert** releases the time lock and opens the alert. A group can appear here when you dismissed some download warnings and the others were acknowledged.
+
+  **Recent Incidents** counts incidents opened and closed during the last 24 hours.
 
 - **Upcoming Activity** and **RSS Sync**
 

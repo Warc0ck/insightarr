@@ -208,7 +208,10 @@ export function ApiAccess(){
       <h2>Integration Examples</h2>
       <div className="panel">
         <h3>Homepage</h3><p>Choose the Homepage profile. Use the Custom API widget with
-          <code> GET /api/v1/status</code> and the fields <code>services</code>, <code>alerts</code>, <code>queueDisplay</code>, <code>rss</code> and <code>freshness</code>.</p>
+          <code> GET /api/v1/status</code>. Map <code>serviceDisplay</code>, <code>alerts</code>, <code>queueDisplay</code> and <code>needsAttention</code>.
+          Other options include <code>services</code>, <code>rss</code> and <code>freshness</code>.</p>
+        <p>Status summary keys can read all open incident counts and the number awaiting shared acknowledgement.
+          Personal dismissals do not change these counts.</p>
         <h3>Health check</h3><p>Use a Health Check key for <code>GET /api/v1/health</code>.</p>
         <h3>Request header</h3><p><code>Authorization: Bearer &lt;your key&gt;</code></p>
         <small>Use HTTPS and keep the key on the integration server. Never include it in a URL.</small>

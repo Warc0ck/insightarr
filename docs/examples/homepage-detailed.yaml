@@ -10,7 +10,19 @@
           mappings:
             - {field: services, label: Services}
             - {field: alerts, label: Alerts}
+            - {field: needsAttention, label: Needs Attention}
             - {field: queueDisplay, label: Queue}
             - {field: rss, label: RSS}
             - {field: freshness, label: Data}
-            - {field: updated, label: Oldest check}
+            - {field: updated, label: Oldest Check}
+            # Alternative mappings for GET /api/v1/status. Replace a row above to keep the layout.
+            # On servers before 1.0.1, remove needsAttention or replace it with a supported field.
+            # - {field: serviceDisplay, label: Services}
+            # - {field: online, label: Online}
+            # - {field: enabled, label: Enabled}
+            # - {field: openIncidents, label: Open Incidents}
+            # - {field: queue, label: Queue Total}
+            # - {field: visibleQueue, label: Visible Queue}
+            # - {field: queuePartial, label: Partial Queue}
+            # - {field: updatedAt, label: Checked At}
+            # - {field: generatedAt, label: Generated At}

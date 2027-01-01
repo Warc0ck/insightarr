@@ -54,7 +54,7 @@ In **Alerts**, choose **Compare performance** for the [last measured deviation a
 
 ## Manage an occurrence
 
-Open **Alerts** and find the service and check. **Investigate** opens the [evidence](incident-analysis.md) without changing the alert. **Dismiss** hides this occurrence for your account from Overview, attention counts and matching queue warnings. The row stays in **Alerts**. **Restore** removes your dismissal. Shared acknowledgement can still keep the row out of **Needs Attention**. Both leave delivery unchanged.
+Open **Alerts** and find the service and check. **Investigate** opens the [evidence](incident-analysis.md) without changing the alert. **Dismiss** hides this occurrence from your personal attention list, badge and matching queue warnings. Overview still flags dismissed alerts awaiting shared acknowledgement. The row stays in **Alerts**. **Restore** removes your dismissal. Shared acknowledgement can still keep the row out of **Needs Attention**. Both leave delivery unchanged.
 
 Choose **Manage** to open the controls below the row.
 

@@ -300,7 +300,7 @@ async function run({p,api,view,fresh,signIn,writes,zoom}){
   console.log("PASS subscription conflict, scoped statistics, restricted metrics, moving and locked reports");
 }
 
-lab(process.argv[2],"seed","1.0.0",run).catch(error=>{
+lab(process.argv[2],"seed","1.0.1",run).catch(error=>{
   console.error(error.stack?.match(/ui092\.cjs:\d+:\d+/g)??[]);
   failure(error);
 });

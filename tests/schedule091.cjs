@@ -67,4 +67,4 @@ async function run({p,api,fresh,writes}){
   assert(!writes.includes("/api/rss/control"));
   assert.equal(await (await p.request.get(fixture+"/monitoring/writes")).json(),0);
 }
-lab(process.argv[2],"seed","1.0.0",run).catch(failure);
+lab(process.argv[2],"seed","1.0.1",run).catch(failure);

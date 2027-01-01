@@ -191,4 +191,4 @@ async function run({p,view,fresh,signIn,writes}) {
     assert.equal((await view()).services.length,0);
   }finally{await second.close()}
 }
-lab(process.argv[2],"seed","1.0.0",run).catch(failure);
+lab(process.argv[2],"seed","1.0.1",run).catch(failure);

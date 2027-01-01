@@ -47,7 +47,7 @@ Use **Acknowledge** or **Dismiss** beside one warning. Acknowledgement clears at
 
 
 1. Open **Journey warnings** above the queue. Select **View Journey** to inspect the affected work. **Open Service** opens the original application. **Retained journey** can refer to an import that has left the queue.
-2. In **Alerts**, select the service name to open the source, or choose **View Journey**. **Evidence at alert** shows when Insightarr captured the anonymous journey. The queue shows current observations. If several items share a warning, use **Journey item** to switch between them. **Dismiss** hides the occurrence from Overview and the badge while preserving history. A recurrence after recovery opens a new occurrence.
+2. In **Alerts**, select the service name to open the source, or choose **View Journey**. **Evidence at alert** shows when Insightarr captured the anonymous journey. The queue shows current observations. If several items share a warning, use **Journey item** to switch between them. **Dismiss** removes the occurrence from your personal attention list and badge while preserving history. Overview still flags a group awaiting shared acknowledgement. A recurrence after recovery opens a new occurrence.
 3. To change one instance's limits, open **Monitoring → that instance → Queue → Journey thresholds**. Enter whole numbers from 1 to 1440 and choose **Save**. **Cancel** discards your edits. If another session saved first, choose **Use current settings** and review the new values before editing again.
 
 ![Growing queue warning with View Journey and Open Service](screenshots/journey033-warning.png)

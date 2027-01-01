@@ -21,7 +21,7 @@ Enabled service cards come first. New installations include **Needs Attention**,
 
 1. Open a Radarr, Sonarr or Whisparr instance. Select **Health issues** or **Health** with Alerts permission. From **Overview → Needs Attention** or **Alerts**, use **Monitor** on a source check to open its details directly, even with an empty queue.
 2. Check the latest reading and open **Details** for the source, timestamps and recommended action. For an indexer warning, check the manager's **System → Status → Health** for its original message. Compare Prowlarr if relevant. Similar warnings on two services do not identify a common indexer.
-3. **Acknowledge** clears attention for everyone. **Dismiss** hides the warning for you. The source count and the check remain accessible while the source still reports it. **Undo acknowledgement** and **Restore** reverse these actions independently. To pause delivery use [Snooze](notifications.md).
+3. **Acknowledge** clears attention for everyone. **Dismiss** hides the warning for you. The source count and the check remain accessible while the source still reports it. An issue can appear in both **Acknowledged** and **Dismissed**. **Undo acknowledgement** and **Restore** reverse these actions independently. To pause delivery use [Snooze](notifications.md).
 4. **Active alerts** counts items that still require your attention. A connected instance can have unresolved source checks. A failed poll cannot confirm recovery. A later successful check without the issue closes the occurrence.
 
 ## Read the five service pages
@@ -117,7 +117,7 @@ Renaming **Series Archive** to **Series West** preserves its identity and histor
 4. Choose **Review Activity** to inspect the exact period, newest arrivals first. Source times can precede the period if an event arrived late. Use **Next** and **Previous** for longer lists. An incomplete history warning means some records expired or were removed. **No changes in retained history** applies only to the observations still available.
 5. Choose **Mark as Reviewed** when finished. Only this action advances the selected checkpoint. Observations arriving during review remain for the next period. **Refresh summary** updates the period without marking it. If another device reviewed a newer period, reload the summary before continuing.
 
-**Dismiss** hides an incident for your account from Overview and the alert count without advancing either checkpoint. **Restore** makes an ongoing incident visible again. Marking a period leaves alert visibility unchanged.
+**Dismiss** removes an incident from your personal alert list and count without advancing either checkpoint. [Overview](dashboard-navigation.md#arrange-overview) still flags dismissed alerts that lack a shared acknowledgement. **Restore** makes an ongoing incident visible again. Marking a period leaves alert visibility unchanged.
 
 ## Where did Tasks move?
 

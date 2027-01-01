@@ -28,7 +28,7 @@ Use a fresh checkout and synthetic services. Review [the compatibility matrix](d
    python3 tests/run_browser.py
    ```
 
-   Use `--engine webkit` or `--engine chromium` to run a single engine. Optionally add `--previous insightarr:0.9.3` only if you already have that verified local image. The extra exercise cycles through upgrade, rollback and upgrade with a synthetic read grant. The baseline suites need only the current build.
+   Use `--engine webkit` or `--engine chromium` to run a single engine. Optionally add `--previous insightarr:1.0.0` only if you already have that verified local image. The extra exercise cycles through upgrade, rollback and upgrade with a synthetic read grant. The baseline suites need only the current build.
 
 5. To run the intercepted API smoke test from the repository root, use the built assets from step 1 (run the two Node commands in `web/` first).
 

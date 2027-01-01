@@ -210,7 +210,7 @@ async function run({p,api,view,zoom,signIn,fresh}){
     await fit("Audit Log");
   }finally{await peer.dispose()}
 }
-lab(engine,"seed","1.0.0",run).catch(error=>{
+lab(engine,"seed","1.0.1",run).catch(error=>{
   console.error(error.stack?.match(/users081\.cjs:\d+:\d+/g)??[]);
   failure(error);
 });

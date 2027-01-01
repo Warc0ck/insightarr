@@ -31,4 +31,4 @@ Open the [Wiki](https://github.com/Warc0ck/insightarr/wiki) for task guides or u
 - [Manage access](docs/users.md) · [Protect your data](docs/security.md) · [Back up and restore](docs/backup-restore.md) · [Upgrade or roll back](docs/maintenance.md)
 - [RSS scheduling](docs/rss-scheduling.md) is optional. Before [uninstalling](docs/uninstallation.md), restore and verify all managed timers. Stopping the container leaves the last intervals in place.
 
-These guides cover the **1.0.0** server. [Compatibility](docs/compatibility.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+These guides cover the **1.0.1** server. [Compatibility](docs/compatibility.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

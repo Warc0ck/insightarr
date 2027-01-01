@@ -52,7 +52,7 @@ async function lab(engine, stage, version, run, titleRequests) {
       if (url.pathname.startsWith("/api/titles/") && titleRequests && url.origin===site)
         titleRequests.push(url.pathname.slice("/api/titles/".length)+url.search);
       else if (url.pathname.startsWith("/api/titles/") || url.origin === fixture) errors.push("unexpected lookup");
-      if(["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0"].includes(version) && r.method()==="POST" && url.origin===site && url.pathname==="/api/preferences"){
+      if(["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0","1.0.1"].includes(version) && r.method()==="POST" && url.origin===site && url.pathname==="/api/preferences"){
         const body = r.postDataJSON();
         const fields = ["status","severity","direction","sort","order","rss","exclude","alert"];
         if(!body?.filters || Object.keys(body).length!==1 || privateMarker.test(r.postData()) ||
@@ -155,9 +155,9 @@ async function lab(engine, stage, version, run, titleRequests) {
     await p.goto(site);
     await p.locator(".auth-version").filter({hasText:"Insightarr " + version}).waitFor();
     const password = "disposable-fixture-only-030";
-    if (["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0"].includes(version)) await p.getByLabel("Username", {exact:true}).fill("admin");
+    if (["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0","1.0.1"].includes(version)) await p.getByLabel("Username", {exact:true}).fill("admin");
     if (setup) {
-      if(["0.8.0","0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0"].includes(version)) {
+      if(["0.8.0","0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0","1.0.1"].includes(version)) {
         await p.locator('select[name="mode"]').selectOption(process.env.LAB_MODE||"scheduling");
         const original=p.viewportSize();
         for(const width of [320,390]){
@@ -176,7 +176,7 @@ async function lab(engine, stage, version, run, titleRequests) {
     assert(!fs.existsSync("/inspect/setup-code"));
     writes.length = 0;
     await run({p, api, view, fresh, seedLegacy, verifyLegacy, verifyBackup, writes, preferences, probes, zoom, signIn:async client=>{
-      const auth=await client.post(site+"/api/auth",{headers,data:["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0"].includes(version) ? {username:"admin",password} : {password}});
+      const auth=await client.post(site+"/api/auth",{headers,data:["0.8.1","0.8.2","0.9.1","0.9.2","0.9.3","1.0.0","1.0.1"].includes(version) ? {username:"admin",password} : {password}});
       assert.equal(auth.status(),200);
     }});
     if (errors.length) console.error("Browser errors", errors.slice(0,3));

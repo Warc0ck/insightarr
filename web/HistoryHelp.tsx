@@ -40,8 +40,8 @@ function Guide({topic}:{topic:Topic}) {
         Deliver it privately. It expires in 24 hours and must be changed on first sign-in.</p>
       <p>Open a username to edit access, revoke sessions or disable sign-in. Keep an active local administrator with
         a permanent password. Deleting an account removes personal settings and subscriptions. Service history remains.</p>
-      <p>My Account includes Preferences, Subscriptions and Active Sessions. Dismiss hides an occurrence on your own
-        Overview and in Journey warnings. Acknowledge clears attention for everyone who can see that service. System → Audit Log lists recent
+      <p>My Account includes Preferences, Subscriptions and Active Sessions. Dismiss removes an occurrence from your personal
+        attention list and Journey warnings. Overview still reports missing shared acknowledgements. Acknowledge clears attention for everyone who can see that service. System → Audit Log lists recent
         account and API actions for administrators.</p>
     </>;
     case "authentication":return <>
@@ -91,6 +91,8 @@ function Guide({topic}:{topic:Topic}) {
       <p>In Customize, check a panel and use the up and down arrows to change its position. Select Preview to see
         the layout. Cards only hides optional panels. Save changes the order on every device. Cancel discards the draft.
         On phones, active alerts also appear below the cards when Needs Attention is enabled.</p>
+      <p>Dismiss hides an alert for you. If it still needs shared acknowledgement, choose View alert
+        under Needs Attention. For several alerts, choose View alerts and select one.</p>
       <p>Choose Saved Views to save this page and pin it to Favorites. Use the guide menu for time ranges and chart controls.</p>
       <h3>Investigate an event</h3>
       <p>Monitor opens the relevant service view for an ongoing alert. Choose Health for source checks.</p>
@@ -343,7 +345,7 @@ function Dialog({initial,close}:{initial:Topic;close:()=>void}) {
     onCancel={event=>{event.preventDefault();close()}}>
     <h2 id="guide-title" tabIndex={-1} ref={title}>Help · {topics[topic]}</h2>
     <div className="stat-controls">
-      <label>Offline guide · 1.0.0<select value={topic} onChange={event=>select(event.target.value as Topic)}>
+      <label>Offline guide · 1.0.1<select value={topic} onChange={event=>select(event.target.value as Topic)}>
         {Object.entries(topics).map(([key,title])=><option key={key} value={key}>{title}</option>)}
       </select></label>
     </div>

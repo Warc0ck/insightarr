@@ -222,12 +222,13 @@ def observed(c, stamp, ids):
                    visible=s["visible"] if queue else None)
 
 
-def counts(c, ids):
-    return {s: (active, opened) for s, active, opened in c.execute("""
-        SELECT i.service,count(*) FILTER(WHERE d.dismissed IS NULL),count(*)
-        FROM monitored_incidents i LEFT JOIN incident_dismissals d ON d.incident=i.id
-        WHERE i.closed IS NULL AND i.service IN (SELECT value FROM json_each(?)) GROUP BY i.service""",
-        (json.dumps(ids),))}
+def alert_totals(c, ids, stamp):
+    """Count open occurrences across the grant, independent of user dismissals and pagination."""
+    return c.execute("""SELECT count(*), count(*) FILTER(WHERE a.acknowledged IS NULL),
+             count(*) FILTER(WHERE a.snoozed_until > ?)
+             FROM monitored_incidents i LEFT JOIN alert_actions a ON a.incident=i.id
+             WHERE i.closed IS NULL AND i.service IN (SELECT value FROM json_each(?))""",
+             (stamp, json.dumps(ids))).fetchone()
 
 
 def schedule(c, stamp, rows):
@@ -284,7 +285,7 @@ def schedule(c, stamp, rows):
 def status(request: Request):
     with read(request, "status") as (c, stamp, ids):
         rows = list(observed(c, stamp, ids))
-        issues = counts(c, ids)
+        total, unack, _ = alert_totals(c, ids, stamp)
         enabled, online = len(rows), sum(r["online"] for r in rows)
         checks = [r["checked"] for r in rows if r["checked"] is not None]
         freshness = ("Missing" if not checks else "Stale" if any(r["state"] == "Stale" for r in rows)
@@ -301,7 +302,7 @@ def status(request: Request):
         return dict(generatedAt=stamp, updatedAt=min(checks, default=None), freshness=freshness,
                     serviceDisplay=display, updated=age,
                     services=f"{online} / {enabled}", online=online, enabled=enabled,
-                    alerts=sum(i[0] for i in issues.values()), openIncidents=sum(i[1] for i in issues.values()),
+                    alerts=total, openIncidents=total, needsAttention=unack,
                     queue=queue, visibleQueue=sum(visible) if visible else None, queuePartial=incomplete,
                     queueDisplay="Unknown" if queue is None else str(queue) + ("+" if incomplete else ""),
                     rss=schedule(c, stamp, rows)["rss"])
@@ -348,11 +349,7 @@ def alerts(request: Request, service: report_api.Services = None,
                       type=observations.category(r["code"]), acknowledged=r["acknowledged"] is not None,
                       severity=r["severity"] if r["severity"] in {"warning","error","notice"} else "unknown")
                  for r in rows]
-        total, unack, snoozed = c.execute("""SELECT count(*), count(*) FILTER(WHERE a.acknowledged IS NULL),
-             count(*) FILTER(WHERE a.snoozed_until > ?)
-             FROM monitored_incidents i LEFT JOIN alert_actions a ON a.incident=i.id
-             WHERE i.closed IS NULL AND i.service IN (SELECT value FROM json_each(?))""",
-             (stamp, json.dumps(ids))).fetchone()
+        total, unack, snoozed = alert_totals(c, ids, stamp)
         return dict(generatedAt=stamp, items=items, offset=offset, total=total, unacknowledged=unack,
                     needsAttention=unack, acknowledged=total-unack, snoozed=snoozed)
 
@@ -394,11 +391,13 @@ def statistics(request: Request, start: int | None = None, end: int | None = Non
 def metrics(request: Request):
     with read(request, "metrics") as (c, stamp, ids):
         rows = list(observed(c, stamp, ids))
-        issues = counts(c, ids)
+        issues = dict(c.execute("""SELECT service,count(*) FROM monitored_incidents
+            WHERE closed IS NULL AND service IN (SELECT value FROM json_each(?)) GROUP BY service""",
+            (json.dumps(ids),)))
         samples = {}
         for r in rows:
             sid = r["id"]
-            sample = samples[sid] = {"active_incidents": issues.get(sid, (0, 0))[0]}
+            sample = samples[sid] = {"active_incidents": issues.get(sid, 0)}
             if r["state"] not in ("Missing", "Stale"):
                 sample["service_up"] = int(r["online"])
                 sample["collection_partial"] = int(r["state"] == "Partial")

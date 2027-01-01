@@ -3,6 +3,12 @@
 :is(.overview-layout,.layout-preview)>.half{grid-column:span 6}
 :is(.overview-layout,.layout-preview)>.wide,.layout-preview>strong,.layout-preview>small{grid-column:1/-1}
 .overview-layout .panel{margin-top:0}
+.dismissed-alerts{border-left:3px solid #ffc463;background:#392f25;padding:12px 14px;overflow-wrap:anywhere}
+.dismissed-alerts strong{color:#ffcf79}
+.dismissed-alerts p{margin:4px 0 8px}
+.dismissed-alerts summary{cursor:pointer;color:var(--blue);line-height:44px}
+.dismissed-alerts ul{list-style:none;padding:0;margin:0}
+.dismissed-alerts button{min-height:44px;text-align:left;max-width:100%;overflow-wrap:anywhere}
 .overview-layout>.half>.panel,.overview-summary{width:100%;height:100%}
 .overview-layout .notice{max-width:100%;overflow-wrap:anywhere}
 .service-cards .card>a{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--blue);

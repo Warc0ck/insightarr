@@ -125,6 +125,7 @@ function HealthRow({r,s,d,target,reload}:{r:Row;s:Row;d:Row;target:boolean;reloa
 export function ServiceHealth({s,d,focus,reload}:{s:Row;d:Row;focus?:IncidentFocus;reload:()=>Promise<void>}){
   const issues:Row[]=d.incidents.filter((r:Row)=>r.service===s.id&&r.closed==null&&health(r));
   const pending=issues.filter(needsAttention).length;
+  const acknowledged=issues.filter(r=>r.acknowledged!=null).length;
   const dismissed=issues.filter(r=>r.dismissed!=null).length;
   const checked=s.stats.checksAt;
   const matches=(r:Row)=>r.id===focus?.incident&&r.occurrence===focus?.occurrence;
@@ -134,7 +135,7 @@ export function ServiceHealth({s,d,focus,reload}:{s:Row;d:Row;focus?:IncidentFoc
     <p className="inline">
       <span>Source issues · {s.stats.health??"—"}</span>
       <span className={pending?"warn":""}>Needs attention · {pending}</span>
-      <span>Acknowledged · {issues.length-pending-dismissed}</span>
+      <span>Acknowledged · {acknowledged}</span>
       <span>Dismissed · {dismissed}</span>
     </p>
     <small>Last source check · {time(checked,true)}. Only a clear source check resolves an issue.</small>
@@ -143,7 +144,7 @@ export function ServiceHealth({s,d,focus,reload}:{s:Row;d:Row;focus?:IncidentFoc
     {!issues.length&&current&&s.stats.health===0&&<p className="ok">No health issues reported.</p>}
     {current&&s.stats.health!==issues.length&&<p role="status">Counts and details differ. Refresh to check the latest observations.</p>}
     {!!issues.length&&<>
-      <p className="muted">Acknowledge clears attention for everyone. Dismiss hides the warning for you.
+      <p className="muted">Acknowledge clears attention for everyone. Dismiss hides the warning for you. An issue can count in both groups.
         Notifications continue unless paused in Alerts.</p>
       <ul>{issues.map(r=><HealthRow key={r.occurrence} r={r} s={s} d={d} target={matches(r)} reload={reload}/>)}</ul>
     </>}

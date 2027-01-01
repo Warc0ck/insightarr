@@ -28,7 +28,7 @@ def stack(args, engine, suite):
                          "-v", f"{ROOT}/tests/fixture.py:/fixture.py:ro", args.image, "python", "/fixture.py")
         cleanup.callback(docker, "rm", "-f", fixture)
         stages = [("seed", args.image)]
-        if suite == "upgrade100":
+        if suite == "upgrade101":
             stages = [("seed", args.previous), ("upgrade", args.image),
                       ("rollback", args.previous), ("return", args.image)]
         for stage, image in stages:
@@ -42,7 +42,7 @@ def stack(args, engine, suite):
                 else:
                     raise RuntimeError("Application did not become healthy")
                 script = [f"/work/tests/{suite}.cjs"]
-                if suite == "upgrade100":
+                if suite == "upgrade101":
                     script.append(stage)
                 print(suite, stage, engine, flush=True)
                 subprocess.run(["docker", "run", "--rm", *common, "--shm-size=256m",
@@ -58,13 +58,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", default="insightarr:local")
     parser.add_argument("--browser", default="insightarr-browser:local")
-    parser.add_argument("--previous", help="Local 0.9.3 image for an additional four-stage upgrade test")
+    parser.add_argument("--previous", help="Local 1.0.0 image for an additional four-stage upgrade test")
     parser.add_argument("--engine", choices=("chromium", "webkit"))
-    parser.add_argument("--suite", choices=(*SUITES, "upgrade100"))
+    parser.add_argument("--suite", choices=(*SUITES, "upgrade101"))
     args = parser.parse_args()
-    if args.suite == "upgrade100" and not args.previous:
-        parser.error("upgrade100 requires --previous")
-    suites = (args.suite,) if args.suite else (*SUITES, *(("upgrade100",) if args.previous else ()))
+    if args.suite == "upgrade101" and not args.previous:
+        parser.error("upgrade101 requires --previous")
+    suites = (args.suite,) if args.suite else (*SUITES, *(("upgrade101",) if args.previous else ()))
     for engine in ([args.engine] if args.engine else ["chromium", "webkit"]):
         for suite in suites:
             stack(args, engine, suite)
